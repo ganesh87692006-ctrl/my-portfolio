@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Projects</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #050505;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 20px 6%;
+
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .logo {
+            color: white;
+            text-decoration: none;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #ff007f;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+
+            padding: 10px 20px;
+
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 30px;
+
+            font-size: 13px;
+
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            color: #ff007f;
+            border-color: #ff007f;
+        }
+
+
+        /* =========================
+           MAIN PROJECTS
+        ========================= */
+
+        .projects-container {
+            width: 90%;
+            max-width: 1100px;
+
+            margin: auto;
+
+            padding: 100px 0;
+        }
+
+        .main-heading {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .main-heading p {
+            color: #ff007f;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            letter-spacing: 3px;
+            text-transform: uppercase;
+
+            margin-bottom: 15px;
+        }
+
+        .main-heading h1 {
+            font-size: clamp(45px, 7vw, 75px);
+
+            line-height: 1.1;
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                135deg,
+                #ff007f,
+                #dc143c
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        /* =========================
+           PROJECT CARD
+        ========================= */
+
+        .project-card {
+            background: rgba(255,255,255,0.03);
+
+            border: 1px solid rgba(255,255,255,0.08);
+
+            border-radius: 24px;
+
+            overflow: hidden;
+
+            margin-bottom: 100px;
+
+            transition: 0.4s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+
+            border-color: rgba(255,0,127,0.35);
+
+            box-shadow:
+                0 25px 70px rgba(0,0,0,0.5),
+                0 0 40px rgba(255,0,127,0.08);
+        }
+
+
+        /* =========================
+           PROJECT IMAGE
+        ========================= */
+
+        .project-image {
+            width: 100%;
+
+            overflow: hidden;
+
+            background: #111;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: auto;
+
+            display: block;
+
+            transition: 0.5s;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.03);
+        }
+
+
+        /* =========================
+           PROJECT CONTENT
+        ========================= */
+
+        .project-content {
+            padding: 40px;
+        }
+
+        .project-label {
+            color: #ff007f;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 15px;
+        }
+
+        .project-title {
+            font-size: 32px;
+
+            margin-bottom: 15px;
+        }
+
+        .project-description {
+            color: rgba(255,255,255,0.65);
+
+            font-size: 15px;
+
+            line-height: 1.8;
+
+            max-width: 850px;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* =========================
+           TECH BADGES
+        ========================= */
+
+        .tech-list {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-bottom: 30px;
+        }
+
+        .tech {
+            padding: 7px 15px;
+
+            border-radius: 30px;
+
+            background: rgba(255,255,255,0.05);
+
+            border: 1px solid rgba(255,255,255,0.1);
+
+            color: rgba(255,255,255,0.8);
+
+            font-size: 12px;
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .project-buttons {
+            display: flex;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+
+            padding: 13px 25px;
+
+            border-radius: 30px;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(
+                135deg,
+                #ff007f,
+                #dc143c
+            );
+
+            color: white;
+
+            box-shadow:
+                0 5px 20px rgba(255,0,127,0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 10px 30px rgba(255,0,127,0.4);
+        }
+
+        .btn-outline {
+            color: white;
+
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-outline:hover {
+            color: #ff007f;
+
+            border-color: #ff007f;
+
+            transform: translateY(-3px);
+        }
+
+
+        /* =========================
+           DIVIDER
+        ========================= */
+
+        .project-divider {
+            width: 100%;
+
+            height: 1px;
+
+            background: rgba(255,255,255,0.08);
+
+            margin-bottom: 100px;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .projects-container {
+                width: 92%;
+
+                padding: 60px 0;
+            }
+
+            .main-heading {
+                margin-bottom: 50px;
+            }
+
+            .project-card {
+                margin-bottom: 60px;
+
+                border-radius: 18px;
+            }
+
+            .project-content {
+                padding: 25px;
+            }
+
+            .project-title {
+                font-size: 27px;
+            }
+
+            .project-description {
+                font-size: 14px;
+            }
+
+            .project-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <nav class="navbar">
+
+        <a href="../index.html" class="logo">
+            MY<span>PORTFOLIO</span>
+        </a>
+
+        <a href="../index.html" class="back-btn">
+            ← Back to Portfolio
+        </a>
+
+    </nav>
+
+
+
+    <!-- =========================
+         PROJECTS CONTAINER
+    ========================= -->
+
+    <main class="projects-container">
+
+
+        <!-- MAIN HEADING -->
+
+        <div class="main-heading">
+
+            <p>MY WORK</p>
+
+            <h1>
+                Featured
+                <span class="gradient-text">
+                    Projects
+                </span>
+            </h1>
+
+        </div>
+
+
+
+        <!-- =====================================================
+             PROJECT 1 — OMA GYM
+        ====================================================== -->
+
+        <div class="project-card">
+
+
+            <!-- IMAGE -->
+
+            <div class="project-image">
+
+                <img
+                    src="oma-gym.png"
+                    alt="OMA GYM - Olympuz Mutantz Azylum Website"
+                >
+
+            </div>
+
+
+            <!-- CONTENT -->
+
+            <div class="project-content">
+
+                <p class="project-label">
+                    Featured Project
+                </p>
+
+
+                <h2 class="project-title">
+                    OMA GYM —
+                    <span class="gradient-text">
+                        Olympuz Mutantz Azylum
+                    </span>
+                </h2>
+
+
+                <p class="project-description">
+
+                    A modern, high-energy fitness studio website
+                    designed to showcase OMA GYM's brand, services,
+                    plans, gallery and membership experience.
+
+                </p>
+
+
+                <!-- TECHNOLOGIES -->
+
+                <div class="tech-list">
+
+                    <span class="tech">
+                        HTML
+                    </span>
+
+                    <span class="tech">
+                        CSS
+                    </span>
+
+                    <span class="tech">
+                        JavaScript
+                    </span>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="project-buttons">
+
+                    <a
+                        href="YOUR_OMA_GYM_LIVE_LINK"
+                        target="_blank"
+                        class="btn btn-primary"
+                    >
+                        Live Demo →
+                    </a>
+
+
+                    <a
+                        href="https://github.com/ganesh87692006-ctrl/oma-gym-v2"
+                        target="_blank"
+                        class="btn btn-outline"
+                    >
+                        View Code ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================================
+             DIVIDER
+        ====================================================== -->
+
+        <div class="project-divider"></div>
+
+
+
+        <!-- =====================================================
+             PROJECT 2 — MINI E-COMMERCE
+        ====================================================== -->
+
+        <div class="project-card">
+
+
+            <!-- IMAGE -->
+
+            <div class="project-image">
+
+                <img
+                    src="mini-ecommerce.png"
+                    alt="Mini E-Commerce Cart"
+                >
+
+            </div>
+
+
+            <!-- CONTENT -->
+
+            <div class="project-content">
+
+                <p class="project-label">
+                    Featured Project
+                </p>
+
+
+                <h2 class="project-title">
+
+                    Mini
+                    <span class="gradient-text">
+                        E-Commerce Cart
+                    </span>
+
+                </h2>
+
+
+                <p class="project-description">
+
+                    A modern responsive e-commerce shopping experience
+                    featuring product browsing, category filtering,
+                    shopping cart functionality, coupon discounts,
+                    theme switching and responsive user interface.
+
+                </p>
+
+
+                <!-- TECHNOLOGIES -->
+
+                <div class="tech-list">
+
+                    <span class="tech">
+                        React
+                    </span>
+
+                    <span class="tech">
+                        JavaScript
+                    </span>
+
+                    <span class="tech">
+                        CSS
+                    </span>
+
+                    <span class="tech">
+                        Context API
+                    </span>
+
+                    <span class="tech">
+                        LocalStorage
+                    </span>
+
+                    <span class="tech">
+                        Vercel
+                    </span>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="project-buttons">
+
+                    <a
+                        href="https://mini-ecommerce-cart-xi.vercel.app/"
+                        target="_blank"
+                        class="btn btn-primary"
+                    >
+                        Live Website →
+                    </a>
+
+
+                    <a
+                        href="https://github.com/ganesh87692006-ctrl/mini-ecommerce-cart"
+                        target="_blank"
+                        class="btn btn-outline"
+                    >
+                        View Code ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+
+</body>
+
+</html>
